@@ -84,6 +84,12 @@ Você tem 10 segundos para colocar o mouse em cima do campo. O script mostra as 
 python automacao_bot.py
 ```
 
+Para usar outra planilha (com as mesmas colunas), passe o nome do arquivo:
+
+```bash
+python automacao_bot.py minha_planilha.csv
+```
+
 Depois de iniciar, **não mexa no mouse nem no teclado** até o bot terminar, porque ele está usando os dois.
 
 Enquanto roda, o terminal mostra o progresso (`Produto 1 de 292 cadastrado`...) e, no fim, mostra quantos produtos foram cadastrados e quanto tempo levou.
@@ -111,7 +117,7 @@ Valores menores deixam o bot mais rápido, mas, se o site não acompanhar, os da
 |---|---|---|
 | Os dados caem no campo errado | A posição do clique não bate com a sua tela | Rode o `pegar_posicao.py` de novo e atualize o `pyautogui.click(...)` |
 | Pula campos ou digita antes da hora | O site está mais lento que o bot | Aumente o `pyautogui.PAUSE` ou o `time.sleep` depois do Enter |
-| "Arquivo produtos.csv nao encontrado" | O terminal está em outra pasta | Entre na pasta do projeto antes de rodar |
+| "Arquivo ... nao encontrado" | O nome do arquivo está errado ou o terminal está em outra pasta | Confira o nome e entre na pasta do projeto antes de rodar |
 | Preciso parar no meio | — | Leve o mouse até o canto superior esquerdo da tela |
 
 ---
@@ -127,4 +133,4 @@ Valores menores deixam o bot mais rápido, mas, se o site não acompanhar, os da
 - [ ] Trocar o PyAutoGUI por **Selenium** ou **Playwright**, que encontram os campos pelo código da página e não pela posição na tela
 - [x] Ler o login de fora do código (variáveis de ambiente)
 - [ ] Gerar um relatório no final com os produtos cadastrados e os que deram erro
-- [ ] Permitir escolher o arquivo da planilha ao rodar o bot, em vez de usar sempre o produtos.csv
+- [x] Permitir escolher o arquivo da planilha ao rodar o bot, em vez de usar sempre o produtos.csv
