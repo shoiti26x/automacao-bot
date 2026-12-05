@@ -127,3 +127,4 @@ Valores menores deixam o bot mais rápido, mas, se o site não acompanhar, os da
 - [ ] Trocar o PyAutoGUI por **Selenium** ou **Playwright**, que encontram os campos pelo código da página e não pela posição na tela
 - [x] Ler o login de fora do código (variáveis de ambiente)
 - [ ] Gerar um relatório no final com os produtos cadastrados e os que deram erro
+- [ ] Permitir escolher o arquivo da planilha ao rodar o bot, em vez de usar sempre o produtos.csv
