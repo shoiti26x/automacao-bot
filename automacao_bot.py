@@ -1,4 +1,5 @@
 import os
+import sys
 import time
 
 import pandas as pd
@@ -14,10 +15,14 @@ link = "https://dlp.hashtagtreinamentos.com/python/intensivao/login"
 EMAIL = os.environ.get("BOT_EMAIL", "seu-email@exemplo.com")
 SENHA = os.environ.get("BOT_SENHA", "sua-senha")
 
+# planilha de produtos: pode ser passada ao rodar (python automacao_bot.py outra.csv)
+# se nenhuma for informada, usa produtos.csv
+ARQUIVO_PRODUTOS = sys.argv[1] if len(sys.argv) > 1 else "produtos.csv"
+
 # ---------- verificacoes antes de comecar ----------
 # confere se a planilha existe antes de assumir o mouse e o teclado
-if not os.path.exists("produtos.csv"):
-    print("Arquivo produtos.csv nao encontrado. Rode o bot dentro da pasta do projeto.")
+if not os.path.exists(ARQUIVO_PRODUTOS):
+    print(f"Arquivo {ARQUIVO_PRODUTOS} nao encontrado. Confira o nome e se voce esta na pasta certa.")
     raise SystemExit(1)
 
 # ---------- automacao ----------
@@ -49,7 +54,7 @@ time.sleep(3)
 
 # Passo 3: Importar a base de produtos pra cadastrar
 
-tabela = pd.read_csv("produtos.csv")
+tabela = pd.read_csv(ARQUIVO_PRODUTOS)
 
 print(f"{len(tabela)} produtos para cadastrar")
 inicio = time.time()  # marca o inicio para medir quanto tempo o cadastro levou
