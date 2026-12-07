@@ -118,6 +118,7 @@ Valores menores deixam o bot mais rápido, mas, se o site não acompanhar, os da
 | Os dados caem no campo errado | A posição do clique não bate com a sua tela | Rode o `pegar_posicao.py` de novo e atualize o `pyautogui.click(...)` |
 | Pula campos ou digita antes da hora | O site está mais lento que o bot | Aumente o `pyautogui.PAUSE` ou o `time.sleep` depois do Enter |
 | "Arquivo ... nao encontrado" | O nome do arquivo está errado ou o terminal está em outra pasta | Confira o nome e entre na pasta do projeto antes de rodar |
+| "A planilha ... nao tem as colunas: ..." | A planilha usada não tem todas as colunas esperadas | Confira se ela tem `codigo`, `marca`, `tipo`, `categoria`, `preco_unitario`, `custo` e `obs` |
 | Preciso parar no meio | — | Leve o mouse até o canto superior esquerdo da tela |
 
 ---

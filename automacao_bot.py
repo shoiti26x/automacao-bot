@@ -25,6 +25,14 @@ if not os.path.exists(ARQUIVO_PRODUTOS):
     print(f"Arquivo {ARQUIVO_PRODUTOS} nao encontrado. Confira o nome e se voce esta na pasta certa.")
     raise SystemExit(1)
 
+# le a planilha agora e confere as colunas, para nao descobrir um erro no meio do cadastro
+COLUNAS_NECESSARIAS = ["codigo", "marca", "tipo", "categoria", "preco_unitario", "custo", "obs"]
+tabela = pd.read_csv(ARQUIVO_PRODUTOS)
+faltando = [coluna for coluna in COLUNAS_NECESSARIAS if coluna not in tabela.columns]
+if faltando:
+    print(f"A planilha {ARQUIVO_PRODUTOS} nao tem as colunas: {', '.join(faltando)}")
+    raise SystemExit(1)
+
 # ---------- automacao ----------
 
 # passo 1: entrar no sistema da empresa
@@ -52,9 +60,7 @@ pyautogui.press("enter")
 
 time.sleep(3)
 
-# Passo 3: Importar a base de produtos pra cadastrar
-
-tabela = pd.read_csv(ARQUIVO_PRODUTOS)
+# Passo 3: a base de produtos ja foi lida e conferida no inicio
 
 print(f"{len(tabela)} produtos para cadastrar")
 inicio = time.time()  # marca o inicio para medir quanto tempo o cadastro levou
