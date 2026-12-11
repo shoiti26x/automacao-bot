@@ -36,6 +36,12 @@ if faltando:
 
 # ---------- automacao ----------
 
+# aviso antes de assumir o mouse e o teclado, para dar tempo de largar o computador
+# para parar o bot no meio, leve o mouse para o canto superior esquerdo da tela
+for segundos in range(5, 0, -1):
+    print(f"O bot comeca em {segundos}... (nao mexa no mouse e no teclado)")
+    time.sleep(1)
+
 # passo 1: entrar no sistema da empresa
 # abrir o navegador
 pyautogui.press("win")

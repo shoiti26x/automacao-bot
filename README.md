@@ -90,7 +90,7 @@ Para usar outra planilha (com as mesmas colunas), passe o nome do arquivo:
 python automacao_bot.py minha_planilha.csv
 ```
 
-Depois de iniciar, **não mexa no mouse nem no teclado** até o bot terminar, porque ele está usando os dois.
+Ao iniciar, o bot faz uma contagem regressiva de 5 segundos no terminal antes de começar. Depois disso, **não mexa no mouse nem no teclado** até ele terminar, porque ele está usando os dois.
 
 Enquanto roda, o terminal mostra o progresso (`Produto 1 de 292 cadastrado`...) e, no fim, mostra quantos produtos foram cadastrados e quanto tempo levou.
 
