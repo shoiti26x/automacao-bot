@@ -26,6 +26,7 @@ if not os.path.exists(ARQUIVO_PRODUTOS):
     raise SystemExit(1)
 
 # le a planilha agora e confere as colunas, para nao descobrir um erro no meio do cadastro
+# (a ordem e a mesma dos campos do formulario de cadastro)
 COLUNAS_NECESSARIAS = ["codigo", "marca", "tipo", "categoria", "preco_unitario", "custo", "obs"]
 tabela = pd.read_csv(ARQUIVO_PRODUTOS)
 faltando = [coluna for coluna in COLUNAS_NECESSARIAS if coluna not in tabela.columns]
@@ -67,29 +68,14 @@ inicio = time.time()  # marca o inicio para medir quanto tempo o cadastro levou
 
 # Passo 4 e 5: cadastrar cada produto, repetindo ate o fim da tabela
 for linha in tabela.index:
-    # clicar no campo de código
+    # clicar no primeiro campo do formulario (codigo)
     pyautogui.click(x=679, y=253)
-    # pegar da tabela o valor do campo que a gente quer preencher
-    codigo = tabela.loc[linha, "codigo"]
-    # preencher o campo
-    pyautogui.write(str(codigo))
-    # passar para o proximo campo
-    pyautogui.press("tab")
-    # preencher o campo
-    pyautogui.write(str(tabela.loc[linha, "marca"]))
-    pyautogui.press("tab")
-    pyautogui.write(str(tabela.loc[linha, "tipo"]))
-    pyautogui.press("tab")
-    pyautogui.write(str(tabela.loc[linha, "categoria"]))
-    pyautogui.press("tab")
-    pyautogui.write(str(tabela.loc[linha, "preco_unitario"]))
-    pyautogui.press("tab")
-    pyautogui.write(str(tabela.loc[linha, "custo"]))
-    pyautogui.press("tab")
-    obs = tabela.loc[linha, "obs"]
-    if not pd.isna(obs):
-        pyautogui.write(str(tabela.loc[linha, "obs"]))
-    pyautogui.press("tab")
+    # preencher os campos na mesma ordem do formulario, usando tab para passar ao proximo
+    for coluna in COLUNAS_NECESSARIAS:
+        valor = tabela.loc[linha, coluna]
+        if not pd.isna(valor):  # campo vazio na planilha (ex.: obs) fica em branco
+            pyautogui.write(str(valor))
+        pyautogui.press("tab")
     pyautogui.press("enter") # cadastra o produto (botao enviar)
     # espera o site processar o cadastro antes de comecar o proximo produto
     time.sleep(0.5)
