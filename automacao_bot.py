@@ -73,7 +73,7 @@ print(f"{len(tabela)} produtos para cadastrar")
 inicio = time.time()  # marca o inicio para medir quanto tempo o cadastro levou
 
 # Passo 4 e 5: cadastrar cada produto, repetindo ate o fim da tabela
-for linha in tabela.index:
+for posicao, linha in enumerate(tabela.index, start=1):
     # clicar no primeiro campo do formulario (codigo)
     pyautogui.click(x=679, y=253)
     # preencher os campos na mesma ordem do formulario, usando tab para passar ao proximo
@@ -87,7 +87,10 @@ for linha in tabela.index:
     time.sleep(0.5)
     # dar scroll de tudo pra cima
     pyautogui.scroll(5000)
-    print(f"Produto {linha + 1} de {len(tabela)} cadastrado")
+    # estimativa do tempo restante, com base na media de tempo por produto ate agora
+    media_por_produto = (time.time() - inicio) / posicao
+    faltam_minutos = media_por_produto * (len(tabela) - posicao) / 60
+    print(f"Produto {posicao} de {len(tabela)} cadastrado (faltam ~{faltam_minutos:.1f} min)")
 
 duracao = time.time() - inicio
 print(f"Cadastro concluido! {len(tabela)} produtos em {duracao / 60:.1f} minutos")

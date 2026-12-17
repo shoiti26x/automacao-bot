@@ -92,7 +92,7 @@ python automacao_bot.py minha_planilha.csv
 
 Ao iniciar, o bot faz uma contagem regressiva de 5 segundos no terminal antes de começar. Depois disso, **não mexa no mouse nem no teclado** até ele terminar, porque ele está usando os dois.
 
-Enquanto roda, o terminal mostra o progresso (`Produto 1 de 292 cadastrado`...) e, no fim, mostra quantos produtos foram cadastrados e quanto tempo levou.
+Enquanto roda, o terminal mostra o progresso com uma estimativa do tempo restante (`Produto 1 de 292 cadastrado (faltam ~3.2 min)`...) e, no fim, mostra quantos produtos foram cadastrados e quanto tempo levou.
 
 > 🛑 **Para interromper**, leve o mouse rapidamente até o canto superior esquerdo da tela. É uma proteção do próprio PyAutoGUI.
 
