@@ -1,6 +1,7 @@
 import os
 import sys
 import time
+import webbrowser
 
 import pandas as pd
 import pyautogui
@@ -43,17 +44,9 @@ for segundos in range(5, 0, -1):
     time.sleep(1)
 
 # passo 1: entrar no sistema da empresa
-# abrir o navegador
-pyautogui.press("win")
-pyautogui.write("edge")
-pyautogui.press("enter")
-
-time.sleep(2)
-
-pyautogui.hotkey("ctrl", "l") #seleciona a barra de endereco
-pyautogui.write(link)
-pyautogui.press("enter")
-time.sleep(3)
+# abre o site no navegador padrao do sistema (funciona no Windows, Linux e macOS)
+webbrowser.open(link)
+time.sleep(5)  # espera o navegador abrir e o site carregar
 
 
 

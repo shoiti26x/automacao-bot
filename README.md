@@ -125,7 +125,7 @@ Valores menores deixam o bot mais rápido, mas, se o site não acompanhar, os da
 
 ## ⚠️ Limitações
 
-- Feito para **Windows** com o **Microsoft Edge** (o bot abre o navegador pela tecla Windows).
+- O site abre no **navegador padrão** do sistema, então o login e os cliques dependem de ele abrir em primeiro plano.
 - Depende da **posição dos elementos na tela**, então mudanças de resolução, zoom ou layout do site exigem ajuste.
 - Usa **tempos de espera fixos**: se o site demorar mais do que o esperado para carregar, o bot pode digitar antes da hora.
 
