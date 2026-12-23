@@ -18,7 +18,7 @@ O bot faz o mesmo trabalho que uma pessoa faria, só que sozinho e sem errar a d
 4. Para cada produto, preenche todos os campos do formulário e clica em enviar.
 5. Volta para o topo da página e repete até o último produto.
 
-Com a base de exemplo, são **292 produtos** cadastrados sem nenhuma digitação manual.
+Com a base de exemplo, são **293 produtos** cadastrados sem nenhuma digitação manual.
 
 ---
 
@@ -66,6 +66,13 @@ $env:BOT_EMAIL = "seu-email@exemplo.com"
 $env:BOT_SENHA = "sua-senha"
 ```
 
+No Linux ou macOS:
+
+```bash
+export BOT_EMAIL="seu-email@exemplo.com"
+export BOT_SENHA="sua-senha"
+```
+
 Elas valem só para aquela janela do terminal. Se não forem definidas, o bot usa os valores de exemplo do código.
 
 **3. Ajuste a posição do primeiro campo (se precisar)**
@@ -98,7 +105,7 @@ python automacao_bot.py produtos.csv 120
 
 Ao iniciar, o bot faz uma contagem regressiva de 5 segundos no terminal antes de começar. Depois disso, **não mexa no mouse nem no teclado** até ele terminar, porque ele está usando os dois.
 
-Enquanto roda, o terminal mostra o progresso com uma estimativa do tempo restante (`Produto 1 de 292 cadastrado (faltam ~3.2 min)`...) e, no fim, mostra quantos produtos foram cadastrados e quanto tempo levou.
+Enquanto roda, o terminal mostra o progresso com uma estimativa do tempo restante (`Produto 1 de 293 cadastrado (faltam ~3.2 min)`...) e, no fim, mostra quantos produtos foram cadastrados e quanto tempo levou.
 
 > 🛑 **Para interromper**, leve o mouse rapidamente até o canto superior esquerdo da tela. É uma proteção do próprio PyAutoGUI.
 
@@ -132,6 +139,7 @@ Valores menores deixam o bot mais rápido, mas, se o site não acompanhar, os da
 ## ⚠️ Limitações
 
 - O site abre no **navegador padrão** do sistema, então o login e os cliques dependem de ele abrir em primeiro plano.
+- No Linux, o PyAutoGUI precisa de uma sessão **X11**. No **Wayland**, padrão em distros como o Fedora, ele não consegue controlar o mouse e o teclado direito.
 - Depende da **posição dos elementos na tela**, então mudanças de resolução, zoom ou layout do site exigem ajuste.
 - Usa **tempos de espera fixos**: se o site demorar mais do que o esperado para carregar, o bot pode digitar antes da hora.
 
