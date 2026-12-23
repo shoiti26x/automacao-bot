@@ -35,6 +35,16 @@ if faltando:
     print(f"A planilha {ARQUIVO_PRODUTOS} nao tem as colunas: {', '.join(faltando)}")
     raise SystemExit(1)
 
+# produto em que o cadastro comeca, para continuar de onde parou se o bot for interrompido
+# (python automacao_bot.py produtos.csv 120 comeca no produto 120; sem o numero, comeca no 1)
+try:
+    primeiro = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+except ValueError:
+    primeiro = 0  # nao e um numero: cai no aviso abaixo
+if not 1 <= primeiro <= len(tabela):
+    print(f"Produto inicial invalido. Use um numero de 1 a {len(tabela)}.")
+    raise SystemExit(1)
+
 # ---------- automacao ----------
 
 # aviso antes de assumir o mouse e o teclado, para dar tempo de largar o computador
@@ -62,11 +72,12 @@ time.sleep(3)
 
 # Passo 3: a base de produtos ja foi lida e conferida no inicio
 
-print(f"{len(tabela)} produtos para cadastrar")
+total = len(tabela) - primeiro + 1  # quantos produtos serao cadastrados nesta vez
+print(f"{total} produtos para cadastrar, comecando no produto {primeiro}")
 inicio = time.time()  # marca o inicio para medir quanto tempo o cadastro levou
 
 # Passo 4 e 5: cadastrar cada produto, repetindo ate o fim da tabela
-for posicao, linha in enumerate(tabela.index, start=1):
+for posicao, linha in enumerate(tabela.index[primeiro - 1:], start=primeiro):
     # clicar no primeiro campo do formulario (codigo)
     pyautogui.click(x=679, y=253)
     # preencher os campos na mesma ordem do formulario, usando tab para passar ao proximo
@@ -81,9 +92,9 @@ for posicao, linha in enumerate(tabela.index, start=1):
     # dar scroll de tudo pra cima
     pyautogui.scroll(5000)
     # estimativa do tempo restante, com base na media de tempo por produto ate agora
-    media_por_produto = (time.time() - inicio) / posicao
+    media_por_produto = (time.time() - inicio) / (posicao - primeiro + 1)
     faltam_minutos = media_por_produto * (len(tabela) - posicao) / 60
     print(f"Produto {posicao} de {len(tabela)} cadastrado (faltam ~{faltam_minutos:.1f} min)")
 
 duracao = time.time() - inicio
-print(f"Cadastro concluido! {len(tabela)} produtos em {duracao / 60:.1f} minutos")
+print(f"Cadastro concluido! {total} produtos em {duracao / 60:.1f} minutos")

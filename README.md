@@ -90,6 +90,12 @@ Para usar outra planilha (com as mesmas colunas), passe o nome do arquivo:
 python automacao_bot.py minha_planilha.csv
 ```
 
+Se o bot for interrompido no meio, dá para continuar de onde parou. O terminal mostra o número do último produto cadastrado: passe o próximo depois do nome da planilha. Por exemplo, se parou no 119:
+
+```bash
+python automacao_bot.py produtos.csv 120
+```
+
 Ao iniciar, o bot faz uma contagem regressiva de 5 segundos no terminal antes de começar. Depois disso, **não mexa no mouse nem no teclado** até ele terminar, porque ele está usando os dois.
 
 Enquanto roda, o terminal mostra o progresso com uma estimativa do tempo restante (`Produto 1 de 292 cadastrado (faltam ~3.2 min)`...) e, no fim, mostra quantos produtos foram cadastrados e quanto tempo levou.
@@ -119,7 +125,7 @@ Valores menores deixam o bot mais rápido, mas, se o site não acompanhar, os da
 | Pula campos ou digita antes da hora | O site está mais lento que o bot | Aumente o `pyautogui.PAUSE` ou o `time.sleep` depois do Enter |
 | "Arquivo ... nao encontrado" | O nome do arquivo está errado ou o terminal está em outra pasta | Confira o nome e entre na pasta do projeto antes de rodar |
 | "A planilha ... nao tem as colunas: ..." | A planilha usada não tem todas as colunas esperadas | Confira se ela tem `codigo`, `marca`, `tipo`, `categoria`, `preco_unitario`, `custo` e `obs` |
-| Preciso parar no meio | — | Leve o mouse até o canto superior esquerdo da tela |
+| Preciso parar no meio | — | Leve o mouse até o canto superior esquerdo da tela e depois rode de novo a partir do próximo produto |
 
 ---
 
