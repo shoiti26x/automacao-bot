@@ -78,24 +78,35 @@ print(f"{total} produtos para cadastrar, comecando no produto {primeiro}")
 inicio = time.time()  # marca o inicio para medir quanto tempo o cadastro levou
 
 # Passo 4 e 5: cadastrar cada produto, repetindo ate o fim da tabela
-for posicao, linha in enumerate(tabela.index[primeiro - 1:], start=primeiro):
-    # clicar no primeiro campo do formulario (codigo)
-    pyautogui.click(x=679, y=253)
-    # preencher os campos na mesma ordem do formulario, usando tab para passar ao proximo
-    for coluna in COLUNAS_NECESSARIAS:
-        valor = tabela.loc[linha, coluna]
-        if not pd.isna(valor):  # campo vazio na planilha (ex.: obs) fica em branco
-            pyautogui.write(valor)
-        pyautogui.press("tab")
-    pyautogui.press("enter") # cadastra o produto (botao enviar)
-    # espera o site processar o cadastro antes de comecar o proximo produto
-    time.sleep(0.5)
-    # dar scroll de tudo pra cima
-    pyautogui.scroll(5000)
-    # estimativa do tempo restante, com base na media de tempo por produto ate agora
-    media_por_produto = (time.time() - inicio) / (posicao - primeiro + 1)
-    faltam_minutos = media_por_produto * (len(tabela) - posicao) / 60
-    print(f"Produto {posicao} de {len(tabela)} cadastrado (faltam ~{faltam_minutos:.1f} min)")
+proximo = primeiro  # produto que ainda falta cadastrar, para saber de onde continuar se o bot parar
+try:
+    for posicao, linha in enumerate(tabela.index[primeiro - 1:], start=primeiro):
+        # clicar no primeiro campo do formulario (codigo)
+        pyautogui.click(x=679, y=253)
+        # preencher os campos na mesma ordem do formulario, usando tab para passar ao proximo
+        for coluna in COLUNAS_NECESSARIAS:
+            valor = tabela.loc[linha, coluna]
+            if not pd.isna(valor):  # campo vazio na planilha (ex.: obs) fica em branco
+                pyautogui.write(valor)
+            pyautogui.press("tab")
+        pyautogui.press("enter") # cadastra o produto (botao enviar)
+        proximo = posicao + 1
+        # espera o site processar o cadastro antes de comecar o proximo produto
+        time.sleep(0.5)
+        # dar scroll de tudo pra cima
+        pyautogui.scroll(5000)
+        # estimativa do tempo restante, com base na media de tempo por produto ate agora
+        media_por_produto = (time.time() - inicio) / (posicao - primeiro + 1)
+        faltam_minutos = media_por_produto * (len(tabela) - posicao) / 60
+        print(f"Produto {posicao} de {len(tabela)} cadastrado (faltam ~{faltam_minutos:.1f} min)")
+except pyautogui.FailSafeException:
+    # o mouse foi levado para o canto da tela: para e mostra como continuar, em vez do erro do Python
+    print("\nBot interrompido.")
+    if proximo > len(tabela):
+        print("Todos os produtos ja tinham sido cadastrados.")
+    else:
+        print(f"Para continuar, rode: python automacao_bot.py \"{ARQUIVO_PRODUTOS}\" {proximo}")
+    raise SystemExit(1)
 
 duracao = time.time() - inicio
 print(f"Cadastro concluido! {total} produtos em {duracao / 60:.1f} minutos")
