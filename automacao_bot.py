@@ -29,7 +29,8 @@ if not os.path.exists(ARQUIVO_PRODUTOS):
 # le a planilha agora e confere as colunas, para nao descobrir um erro no meio do cadastro
 # (a ordem e a mesma dos campos do formulario de cadastro)
 COLUNAS_NECESSARIAS = ["codigo", "marca", "tipo", "categoria", "preco_unitario", "custo", "obs"]
-tabela = pd.read_csv(ARQUIVO_PRODUTOS)
+# dtype=str le tudo como texto, para digitar igual a planilha: sem isso, 25.00 vira 25.0 e 007 vira 7
+tabela = pd.read_csv(ARQUIVO_PRODUTOS, dtype=str)
 faltando = [coluna for coluna in COLUNAS_NECESSARIAS if coluna not in tabela.columns]
 if faltando:
     print(f"A planilha {ARQUIVO_PRODUTOS} nao tem as colunas: {', '.join(faltando)}")
@@ -84,7 +85,7 @@ for posicao, linha in enumerate(tabela.index[primeiro - 1:], start=primeiro):
     for coluna in COLUNAS_NECESSARIAS:
         valor = tabela.loc[linha, coluna]
         if not pd.isna(valor):  # campo vazio na planilha (ex.: obs) fica em branco
-            pyautogui.write(str(valor))
+            pyautogui.write(valor)
         pyautogui.press("tab")
     pyautogui.press("enter") # cadastra o produto (botao enviar)
     # espera o site processar o cadastro antes de comecar o proximo produto
