@@ -46,6 +46,21 @@ if not 1 <= primeiro <= len(tabela):
     print(f"Produto inicial invalido. Use um numero de 1 a {len(tabela)}.")
     raise SystemExit(1)
 
+# o pyautogui pula, sem avisar, as letras com acento ("Câmera" seria digitado "Cmera"),
+# entao confere os produtos que vao ser cadastrados e para antes de gravar algo errado no site
+com_acento = []
+for numero, linha in enumerate(tabela.index[primeiro - 1:], start=primeiro):
+    for coluna in COLUNAS_NECESSARIAS:
+        valor = tabela.loc[linha, coluna]
+        if not pd.isna(valor) and not valor.isascii():
+            com_acento.append(f"  produto {numero}, coluna {coluna}: {valor}")
+if com_acento:
+    print("O bot nao consegue digitar acentos nem simbolos especiais. Troque estes valores na planilha:")
+    print("\n".join(com_acento[:10]))  # mostra so os 10 primeiros, para nao encher o terminal
+    if len(com_acento) > 10:
+        print(f"  ... e mais {len(com_acento) - 10}")
+    raise SystemExit(1)
+
 # ---------- automacao ----------
 
 # aviso antes de assumir o mouse e o teclado, para dar tempo de largar o computador

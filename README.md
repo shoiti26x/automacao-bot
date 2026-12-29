@@ -132,6 +132,7 @@ Valores menores deixam o bot mais rápido, mas, se o site não acompanhar, os da
 | Pula campos ou digita antes da hora | O site está mais lento que o bot | Aumente o `pyautogui.PAUSE` ou o `time.sleep` depois do Enter |
 | "Arquivo ... nao encontrado" | O nome do arquivo está errado ou o terminal está em outra pasta | Confira o nome e entre na pasta do projeto antes de rodar |
 | "A planilha ... nao tem as colunas: ..." | A planilha usada não tem todas as colunas esperadas | Confira se ela tem `codigo`, `marca`, `tipo`, `categoria`, `preco_unitario`, `custo` e `obs` |
+| "O bot nao consegue digitar acentos..." | O PyAutoGUI pula letras com acento, e "Câmera" seria cadastrado como "Cmera" | Troque na planilha os valores que o bot listar (ex.: `Câmera` por `Camera`) |
 | Preciso parar no meio | — | Leve o mouse até o canto superior esquerdo da tela e depois rode o comando que o bot mostra no terminal |
 
 ---
@@ -141,6 +142,7 @@ Valores menores deixam o bot mais rápido, mas, se o site não acompanhar, os da
 - O site abre no **navegador padrão** do sistema, então o login e os cliques dependem de ele abrir em primeiro plano.
 - No Linux, o PyAutoGUI precisa de uma sessão **X11**. No **Wayland**, padrão em distros como o Fedora, ele não consegue controlar o mouse e o teclado direito.
 - Depende da **posição dos elementos na tela**, então mudanças de resolução, zoom ou layout do site exigem ajuste.
+- **Não digita acentos** nem símbolos especiais: se a planilha tiver algum, o bot avisa quais são e para antes de começar.
 - Usa **tempos de espera fixos**: se o site demorar mais do que o esperado para carregar, o bot pode digitar antes da hora.
 
 ## 🗺️ Próximas melhorias
