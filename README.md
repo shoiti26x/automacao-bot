@@ -45,7 +45,7 @@ automacao-bot/
 └── README.md
 ```
 
-A planilha `produtos.csv` tem as colunas `codigo`, `marca`, `tipo`, `categoria`, `preco_unitario`, `custo` e `obs` (observação, opcional).
+A planilha `produtos.csv` tem as colunas `codigo`, `marca`, `tipo`, `categoria`, `preco_unitario`, `custo` e `obs` (observação, opcional). Só a `obs` pode ficar vazia: se faltar outro campo em algum produto, o bot mostra quais são e para antes de começar.
 
 ---
 
@@ -133,6 +133,7 @@ Valores menores deixam o bot mais rápido, mas, se o site não acompanhar, os da
 | "Arquivo ... nao encontrado" | O nome do arquivo está errado ou o terminal está em outra pasta | Confira o nome e entre na pasta do projeto antes de rodar |
 | "A planilha ... nao tem as colunas: ..." | A planilha usada não tem todas as colunas esperadas | Confira se ela tem `codigo`, `marca`, `tipo`, `categoria`, `preco_unitario`, `custo` e `obs` |
 | "O bot nao consegue digitar acentos..." | O PyAutoGUI pula letras com acento, e "Câmera" seria cadastrado como "Cmera" | Troque na planilha os valores que o bot listar (ex.: `Câmera` por `Camera`) |
+| "So a coluna obs pode ficar vazia..." | Algum produto está sem código, marca, preço ou outro campo obrigatório | Preencha na planilha os campos que o bot listar |
 | Preciso parar no meio | — | Leve o mouse até o canto superior esquerdo da tela e depois rode o comando que o bot mostra no terminal |
 
 ---

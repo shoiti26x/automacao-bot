@@ -46,19 +46,34 @@ if not 1 <= primeiro <= len(tabela):
     print(f"Produto inicial invalido. Use um numero de 1 a {len(tabela)}.")
     raise SystemExit(1)
 
-# o pyautogui pula, sem avisar, as letras com acento ("Câmera" seria digitado "Cmera"),
+
+def mostrar_problemas(problemas):
+    """Mostra so os 10 primeiros problemas da planilha, para nao encher o terminal."""
+    print("\n".join(problemas[:10]))
+    if len(problemas) > 10:
+        print(f"  ... e mais {len(problemas) - 10}")
+
+
+# um campo vazio seria pulado e o produto ficaria incompleto no site: so a obs pode ficar em branco
+# e o pyautogui pula, sem avisar, as letras com acento ("Câmera" seria digitado "Cmera"),
 # entao confere os produtos que vao ser cadastrados e para antes de gravar algo errado no site
+vazios = []
 com_acento = []
 for numero, linha in enumerate(tabela.index[primeiro - 1:], start=primeiro):
     for coluna in COLUNAS_NECESSARIAS:
         valor = tabela.loc[linha, coluna]
-        if not pd.isna(valor) and not valor.isascii():
+        if pd.isna(valor) or not valor.strip():
+            if coluna != "obs":
+                vazios.append(f"  produto {numero}, coluna {coluna}")
+        elif not valor.isascii():
             com_acento.append(f"  produto {numero}, coluna {coluna}: {valor}")
+if vazios:
+    print("So a coluna obs pode ficar vazia. Preencha estes campos na planilha:")
+    mostrar_problemas(vazios)
 if com_acento:
     print("O bot nao consegue digitar acentos nem simbolos especiais. Troque estes valores na planilha:")
-    print("\n".join(com_acento[:10]))  # mostra so os 10 primeiros, para nao encher o terminal
-    if len(com_acento) > 10:
-        print(f"  ... e mais {len(com_acento) - 10}")
+    mostrar_problemas(com_acento)
+if vazios or com_acento:
     raise SystemExit(1)
 
 # ---------- automacao ----------
@@ -101,7 +116,7 @@ try:
         # preencher os campos na mesma ordem do formulario, usando tab para passar ao proximo
         for coluna in COLUNAS_NECESSARIAS:
             valor = tabela.loc[linha, coluna]
-            if not pd.isna(valor):  # campo vazio na planilha (ex.: obs) fica em branco
+            if not pd.isna(valor):  # obs vazia na planilha fica em branco
                 pyautogui.write(valor)
             pyautogui.press("tab")
         pyautogui.press("enter") # cadastra o produto (botao enviar)
