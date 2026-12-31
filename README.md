@@ -97,7 +97,7 @@ Para usar outra planilha (com as mesmas colunas), passe o nome do arquivo:
 python automacao_bot.py minha_planilha.csv
 ```
 
-Se o bot for interrompido no meio do cadastro, dá para continuar de onde parou: passe o número do próximo produto depois do nome da planilha. Quando você para o bot com o mouse no canto da tela, o terminal já mostra o comando pronto. Por exemplo, se parou depois do 119:
+Se o bot for interrompido no meio do cadastro, dá para continuar de onde parou: passe o número do próximo produto depois do nome da planilha. Quando você para o bot com o mouse no canto da tela ou com Ctrl+C, o terminal já mostra o comando pronto. Por exemplo, se parou depois do 119:
 
 ```bash
 python automacao_bot.py "produtos.csv" 120
@@ -107,7 +107,7 @@ Ao iniciar, o bot faz uma contagem regressiva de 5 segundos no terminal antes de
 
 Enquanto roda, o terminal mostra o progresso com uma estimativa do tempo restante (`Produto 1 de 293 cadastrado (faltam ~3.2 min)`...) e, no fim, mostra quantos produtos foram cadastrados e quanto tempo levou.
 
-> 🛑 **Para interromper**, leve o mouse rapidamente até o canto superior esquerdo da tela. É uma proteção do próprio PyAutoGUI.
+> 🛑 **Para interromper**, leve o mouse rapidamente até o canto superior esquerdo da tela. É uma proteção do próprio PyAutoGUI. Se o terminal estiver em primeiro plano, **Ctrl+C** também funciona.
 
 ---
 

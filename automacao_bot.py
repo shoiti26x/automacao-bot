@@ -78,38 +78,38 @@ if vazios or com_acento:
 
 # ---------- automacao ----------
 
-# aviso antes de assumir o mouse e o teclado, para dar tempo de largar o computador
-# para parar o bot no meio, leve o mouse para o canto superior esquerdo da tela
-for segundos in range(5, 0, -1):
-    print(f"O bot comeca em {segundos}... (nao mexa no mouse e no teclado)")
-    time.sleep(1)
-
-# passo 1: entrar no sistema da empresa
-# abre o site no navegador padrao do sistema (funciona no Windows, Linux e macOS)
-webbrowser.open(link)
-time.sleep(5)  # espera o navegador abrir e o site carregar
-
-
-
-# passo 2: fazer login
-pyautogui.press("tab")
-pyautogui.write(EMAIL)
-pyautogui.press("tab") #passar para o botao
-pyautogui.write(SENHA)
-pyautogui.press("tab") #passar para o botao
-pyautogui.press("enter")
-
-time.sleep(3)
-
-# Passo 3: a base de produtos ja foi lida e conferida no inicio
-
-total = len(tabela) - primeiro + 1  # quantos produtos serao cadastrados nesta vez
-print(f"{total} produtos para cadastrar, comecando no produto {primeiro}")
-inicio = time.time()  # marca o inicio para medir quanto tempo o cadastro levou
-
-# Passo 4 e 5: cadastrar cada produto, repetindo ate o fim da tabela
 proximo = primeiro  # produto que ainda falta cadastrar, para saber de onde continuar se o bot parar
+
+# o try comeca ja na contagem regressiva, para a interrupcao tambem ser tratada antes do login
 try:
+    # aviso antes de assumir o mouse e o teclado, para dar tempo de largar o computador
+    # para parar o bot no meio, leve o mouse para o canto superior esquerdo da tela ou aperte Ctrl+C no terminal
+    for segundos in range(5, 0, -1):
+        print(f"O bot comeca em {segundos}... (nao mexa no mouse e no teclado)")
+        time.sleep(1)
+
+    # passo 1: entrar no sistema da empresa
+    # abre o site no navegador padrao do sistema (funciona no Windows, Linux e macOS)
+    webbrowser.open(link)
+    time.sleep(5)  # espera o navegador abrir e o site carregar
+
+    # passo 2: fazer login
+    pyautogui.press("tab")
+    pyautogui.write(EMAIL)
+    pyautogui.press("tab") #passar para o botao
+    pyautogui.write(SENHA)
+    pyautogui.press("tab") #passar para o botao
+    pyautogui.press("enter")
+
+    time.sleep(3)
+
+    # Passo 3: a base de produtos ja foi lida e conferida no inicio
+
+    total = len(tabela) - primeiro + 1  # quantos produtos serao cadastrados nesta vez
+    print(f"{total} produtos para cadastrar, comecando no produto {primeiro}")
+    inicio = time.time()  # marca o inicio para medir quanto tempo o cadastro levou
+
+    # Passo 4 e 5: cadastrar cada produto, repetindo ate o fim da tabela
     for posicao, linha in enumerate(tabela.index[primeiro - 1:], start=primeiro):
         # clicar no primeiro campo do formulario (codigo)
         pyautogui.click(x=679, y=253)
@@ -129,8 +129,9 @@ try:
         media_por_produto = (time.time() - inicio) / (posicao - primeiro + 1)
         faltam_minutos = media_por_produto * (len(tabela) - posicao) / 60
         print(f"Produto {posicao} de {len(tabela)} cadastrado (faltam ~{faltam_minutos:.1f} min)")
-except pyautogui.FailSafeException:
-    # o mouse foi levado para o canto da tela: para e mostra como continuar, em vez do erro do Python
+except (pyautogui.FailSafeException, KeyboardInterrupt):
+    # mouse no canto da tela (FailSafeException) ou Ctrl+C no terminal (KeyboardInterrupt):
+    # para e mostra como continuar, em vez do erro do Python
     print("\nBot interrompido.")
     if proximo > len(tabela):
         print("Todos os produtos ja tinham sido cadastrados.")
