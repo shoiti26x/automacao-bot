@@ -38,8 +38,10 @@ Com a base de exemplo, são **293 produtos** cadastrados sem nenhuma digitação
 automacao-bot/
 │
 ├── automacao_bot.py    # o bot: abre o site, faz login e cadastra os produtos
+├── conferencias.py     # confere a planilha antes do cadastro (colunas, campos vazios e acentos)
 ├── pegar_posicao.py    # utilitário para descobrir a posição de um campo na tela
 ├── produtos.csv        # base de produtos a cadastrar
+├── tests/              # testes automatizados das conferências
 ├── requirements.txt    # bibliotecas necessárias
 ├── .gitignore          # arquivos temporários que não vão para o GitHub
 └── README.md
@@ -121,6 +123,16 @@ No `automacao_bot.py`, dois valores controlam o ritmo do bot:
 | `time.sleep(...)` depois do Enter | Tempo para o site processar cada cadastro | `0.5` s |
 
 Valores menores deixam o bot mais rápido, mas, se o site não acompanhar, os dados podem cair no campo errado. Se isso acontecer, aumente os valores aos poucos.
+
+---
+
+## 🧪 Testes
+
+As conferências da planilha (`conferencias.py`) têm testes automatizados, feitos com o `unittest`, que já vem com o Python. Eles não abrem o site nem mexem no mouse. Para rodar, na pasta do projeto:
+
+```bash
+python -m unittest
+```
 
 ---
 

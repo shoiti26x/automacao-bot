@@ -6,6 +6,8 @@ import webbrowser
 import pandas as pd
 import pyautogui
 
+from conferencias import COLUNAS_NECESSARIAS, colunas_faltando, conferir_valores
+
 # ---------- configuracoes ----------
 pyautogui.PAUSE = 0.15  # pausa entre cada acao (menor = mais rapido)
 
@@ -27,11 +29,9 @@ if not os.path.exists(ARQUIVO_PRODUTOS):
     raise SystemExit(1)
 
 # le a planilha agora e confere as colunas, para nao descobrir um erro no meio do cadastro
-# (a ordem e a mesma dos campos do formulario de cadastro)
-COLUNAS_NECESSARIAS = ["codigo", "marca", "tipo", "categoria", "preco_unitario", "custo", "obs"]
 # dtype=str le tudo como texto, para digitar igual a planilha: sem isso, 25.00 vira 25.0 e 007 vira 7
 tabela = pd.read_csv(ARQUIVO_PRODUTOS, dtype=str)
-faltando = [coluna for coluna in COLUNAS_NECESSARIAS if coluna not in tabela.columns]
+faltando = colunas_faltando(tabela)
 if faltando:
     print(f"A planilha {ARQUIVO_PRODUTOS} nao tem as colunas: {', '.join(faltando)}")
     raise SystemExit(1)
@@ -54,19 +54,8 @@ def mostrar_problemas(problemas):
         print(f"  ... e mais {len(problemas) - 10}")
 
 
-# um campo vazio seria pulado e o produto ficaria incompleto no site: so a obs pode ficar em branco
-# e o pyautogui pula, sem avisar, as letras com acento ("Câmera" seria digitado "Cmera"),
-# entao confere os produtos que vao ser cadastrados e para antes de gravar algo errado no site
-vazios = []
-com_acento = []
-for numero, linha in enumerate(tabela.index[primeiro - 1:], start=primeiro):
-    for coluna in COLUNAS_NECESSARIAS:
-        valor = tabela.loc[linha, coluna]
-        if pd.isna(valor) or not valor.strip():
-            if coluna != "obs":
-                vazios.append(f"  produto {numero}, coluna {coluna}")
-        elif not valor.isascii():
-            com_acento.append(f"  produto {numero}, coluna {coluna}: {valor}")
+# confere os produtos que vao ser cadastrados e para antes de gravar algo errado no site
+vazios, com_acento = conferir_valores(tabela, primeiro)
 if vazios:
     print("So a coluna obs pode ficar vazia. Preencha estes campos na planilha:")
     mostrar_problemas(vazios)
