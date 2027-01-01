@@ -1,5 +1,7 @@
 # 🤖 Bot de Automação de Cadastro de Produtos
 
+[![Testes](https://github.com/shoiti26x/automacao-bot/actions/workflows/testes.yml/badge.svg)](https://github.com/shoiti26x/automacao-bot/actions/workflows/testes.yml)
+
 Bot em **Python** que cadastra produtos automaticamente em um sistema web. Ele lê uma planilha de produtos e controla o mouse e o teclado do computador para preencher o formulário do site, item por item, sem digitação manual.
 
 ---
@@ -41,6 +43,7 @@ automacao-bot/
 ├── conferencias.py     # confere a planilha antes do cadastro (colunas, campos vazios e acentos)
 ├── pegar_posicao.py    # utilitário para descobrir a posição de um campo na tela
 ├── produtos.csv        # base de produtos a cadastrar
+├── .github/workflows/  # roda os testes sozinho a cada envio de código
 ├── tests/              # testes automatizados das conferências
 ├── requirements.txt    # bibliotecas necessárias
 ├── .gitignore          # arquivos temporários que não vão para o GitHub
@@ -133,6 +136,8 @@ As conferências da planilha (`conferencias.py`) têm testes automatizados, feit
 ```bash
 python -m unittest
 ```
+
+Eles também rodam sozinhos no GitHub Actions a cada envio de código, nas versões 3.10 a 3.13 do Python.
 
 ---
 
