@@ -30,10 +30,19 @@ if not os.path.exists(ARQUIVO_PRODUTOS):
 
 # le a planilha agora e confere as colunas, para nao descobrir um erro no meio do cadastro
 # dtype=str le tudo como texto, para digitar igual a planilha: sem isso, 25.00 vira 25.0 e 007 vira 7
-tabela = pd.read_csv(ARQUIVO_PRODUTOS, dtype=str)
+try:
+    tabela = pd.read_csv(ARQUIVO_PRODUTOS, dtype=str)
+except pd.errors.EmptyDataError:  # arquivo sem nada escrito, nem o cabecalho
+    print(f"A planilha {ARQUIVO_PRODUTOS} esta vazia. Confira se ela foi salva por completo.")
+    raise SystemExit(1)
 faltando = colunas_faltando(tabela)
 if faltando:
     print(f"A planilha {ARQUIVO_PRODUTOS} nao tem as colunas: {', '.join(faltando)}")
+    raise SystemExit(1)
+
+# so o cabecalho, sem nenhum produto embaixo: nao ha o que cadastrar
+if tabela.empty:
+    print(f"A planilha {ARQUIVO_PRODUTOS} nao tem nenhum produto para cadastrar.")
     raise SystemExit(1)
 
 # produto em que o cadastro comeca, para continuar de onde parou se o bot for interrompido

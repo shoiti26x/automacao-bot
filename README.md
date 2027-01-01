@@ -144,6 +144,7 @@ python -m unittest
 | Pula campos ou digita antes da hora | O site está mais lento que o bot | Aumente o `pyautogui.PAUSE` ou o `time.sleep` depois do Enter |
 | "Arquivo ... nao encontrado" | O nome do arquivo está errado ou o terminal está em outra pasta | Confira o nome e entre na pasta do projeto antes de rodar |
 | "A planilha ... nao tem as colunas: ..." | A planilha usada não tem todas as colunas esperadas | Confira se ela tem `codigo`, `marca`, `tipo`, `categoria`, `preco_unitario`, `custo` e `obs` |
+| "A planilha ... esta vazia" ou "... nao tem nenhum produto..." | O arquivo foi salvo sem dados ou só com a linha do cabeçalho | Abra a planilha, confira se os produtos estão lá e salve de novo |
 | "O bot nao consegue digitar acentos..." | O PyAutoGUI pula letras com acento, e "Câmera" seria cadastrado como "Cmera" | Troque na planilha os valores que o bot listar (ex.: `Câmera` por `Camera`) |
 | "So a coluna obs pode ficar vazia..." | Algum produto está sem código, marca, preço ou outro campo obrigatório | Preencha na planilha os campos que o bot listar |
 | Preciso parar no meio | — | Leve o mouse até o canto superior esquerdo da tela e depois rode o comando que o bot mostra no terminal |
